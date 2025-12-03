@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("scss/style.scss");
+
+* {
+  font-family: Arial, Helvetica, sans-serif;
+  // font-family: "Roboto", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  // font-family: "Roboto", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  font-size: 13px;
+  overflow-x: hidden;
+  @apply bg-[#f3f3f9] text-[#76838f];
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  color: #fff;
+  background-color: #265fe2;
+}
+
+tfoot {
+  position: sticky;
+  bottom: 0;
+  color: #fff;
+  background-color: #cccccc;
+}
+
+input,
+select {
+  font-size: 11px;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.swal2-actions {
+  gap: 10px;
+}

@@ -1,0 +1,210 @@
+import { TableProps } from "../../../../../../utils/props/components/Table";
+import Typography from "../../../../../../components/common/Typography";
+import NoData from "../../../../../../../assets/images/no-data.jpg";
+import { ITestAssignment } from "../../../../../../interface/TestAssignment";
+import { FaCalendar } from "react-icons/fa";
+import Button from "../../../../../../components/common/Button";
+import { ConvertDate } from "../../../../../../utils/helper/convert";
+import { swalWithBootstrapButtons } from "../../../../../../utils/helper/Toasts";
+import { useAppSelector } from "../../../../../../hook/useAppSelector";
+import { RootState } from "../../../../../../store";
+import TestAssignmentApi from "../../../../../../api/TestAssignment/TestAssignment";
+
+type TableBodyProps = {
+  headerRow1: TableProps[];
+  headerRow2: TableProps[];
+  data: ITestAssignment[];
+  activeRow: null | number | undefined;
+  onActiveRow: (key: number, data: any) => void;
+  setOpenModalRow?: (item: boolean) => void;
+  setGetNameColumn: (column: string) => void;
+  setRefreshKey: (item: any) => void;
+};
+
+const TableBody = ({
+  headerRow1,
+  headerRow2,
+  data,
+  activeRow,
+  onActiveRow,
+  setOpenModalRow,
+  setGetNameColumn,
+  setRefreshKey,
+}: TableBodyProps) => {
+  const { user } = useAppSelector((state: RootState) => state.authState);
+
+  const HandleChangePriority = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    item: ITestAssignment
+  ) => {
+    if (
+      (user.department === import.meta.env.VITE_LAB ||
+        user.department === import.meta.env.VITE_IT) &&
+      user.showAll === (import.meta.env.VITE_SHOW_ALL === "true")
+    ) {
+      if (item.Tester_ID === null) {
+        swalWithBootstrapButtons
+          .fire({
+            title: "Are you sure?",
+
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, Checked!",
+            cancelButtonText: "No, cancel",
+            reverseButtons: true,
+          })
+          .then(async (result) => {
+            if (result.isConfirmed) {
+              const response =
+                await TestAssignmentApi.addUpdateFinishedGoodPriority({
+                  Method_Name: item.Method_Name,
+                  Lab_No: item.Lab_No,
+                  Article: item.Article,
+                  ID_Register_Test: item.ID_Register_Test,
+                  Season: item.Season,
+                  Priority: !item.Priority,
+                });
+
+              if (response.data.status === 200) {
+                swalWithBootstrapButtons.fire({
+                  title: "Priority",
+                  text: response.data.message,
+                  icon: "success",
+                });
+                setRefreshKey((oldKey: any) => oldKey + 1);
+              } else {
+                swalWithBootstrapButtons.fire({
+                  title: "Error",
+                  text: response.data.message,
+                  icon: "error",
+                });
+                setRefreshKey((oldKey: any) => oldKey + 1);
+              }
+            }
+          });
+      }
+    }
+  };
+
+  return (
+    <tbody>
+      {data?.length === 0 ? (
+        <tr>
+          <td
+            colSpan={headerRow1.length + headerRow2.length - 1}
+            className="text-center px-6 py-4"
+          >
+            <div className="relative my-5">
+              <img
+                src={NoData}
+                alt="no_data"
+                className="block w-[119px] object-cover m-auto"
+              />
+              <Typography
+                className="text-xl text-slate-600 font-bold"
+                name="No data available"
+              />
+            </div>
+          </td>
+        </tr>
+      ) : (
+        data?.map((item: ITestAssignment, index: number) => (
+          <tr
+            key={index}
+            className={`${
+              index % 2 === 0
+                ? activeRow === index
+                  ? "bg-[#2159de]/60 text-white"
+                  : "bg-white dark:bg-[#202940] dark:text-white"
+                : activeRow === index
+                ? "bg-[#2159de]/60 text-white"
+                : "bg-slate-50 dark:bg-[#202940] dark:text-white"
+            } transition-all ease-linear duration-100 border-b dark:border-none cursor-pointer`}
+            onClick={() => onActiveRow(index, item)}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setOpenModalRow?.(true);
+            }}
+          >
+            <td className="px-6 py-4">{item.Lab_Receive_Date}</td>
+            <td className="px-6 py-4">{item.Machine_Name}</td>
+            <td
+              className="px-6 py-4"
+              onClick={(e: any) => {
+                if (item.Tester_ID === null) {
+                  e.preventDefault();
+                  setGetNameColumn("Machine_No");
+                }
+              }}
+            >
+              {item.Machine_No}
+            </td>
+            <td className="px-6 py-4">{item.Method_Name}</td>
+            <td className="px-6 py-4">{item.Lab_No}</td>
+            <td className="px-6 py-4">{item.Article}</td>
+            <td className="px-6 py-4">{item.Stage}</td>
+            <td className="px-6 py-4">{item.ETA}</td>
+            <td className="px-6 py-4">{item.ETC}</td>
+            <td
+              className="px-6 py-4"
+              onClick={(e: any) => {
+                if (item.Tester_ID === null) {
+                  e.preventDefault();
+                  setGetNameColumn("Test_Date");
+                }
+              }}
+            >
+              {item.Test_Date === null ? (
+                <div className="flex flex-row gap-2 items-center justify-end ">
+                  <FaCalendar size={14} />
+                </div>
+              ) : (
+                <div className="flex flex-row gap-2 items-center justify-between ">
+                  <div>{ConvertDate(item.Test_Date)}</div>
+                  <div>
+                    <FaCalendar size={14} />
+                  </div>
+                </div>
+              )}
+            </td>
+            <td className="px-6 py-4">{ConvertDate(item.Finished_Date)}</td>
+            <td
+              className={`${
+                item.Status === "Done"
+                  ? "text-[#00b050]"
+                  : item.Status === "Testing"
+                  ? "text-[#0036df]"
+                  : ""
+              } px-6 py-4 `}
+            >
+              {item.Status}
+            </td>
+
+            <td
+              className="px-6 py-4"
+              onClick={(e: any) => {
+                if (item.Status === "Testing") {
+                  e.preventDefault();
+                  setGetNameColumn("Tester_ID");
+                }
+              }}
+            >
+              {item.Status === "Testing" && (
+                <Button
+                  label={"Confirm"}
+                  type="button"
+                  className="!px-4 !py-1 bg-[#3f83f8] hover:bg-[#3f83f8]/80 focus:ring-[#3f83f8]/60 whitespace-nowrap"
+                />
+              )}
+              {item.Status === "Done" && (
+                <div className="text-center">{item.Tester_ID}</div>
+              )}
+            </td>
+          </tr>
+        ))
+      )}
+    </tbody>
+  );
+};
+
+export default TableBody;

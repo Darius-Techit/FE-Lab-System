@@ -1,0 +1,117 @@
+.home_page {
+  position: relative;
+  // background-image: url("src/assets/images/home.png");
+  // background-repeat: no-repeat, repeat;
+  // background-size: cover;
+  background: #f0f5f8;
+  height: 100vh;
+  color: #fff;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.menu_bar {
+  position: relative;
+
+  .menu_bar_child {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      height: 150%;
+      width: 3px;
+      background-color: #203864;
+      left: -8%;
+      top: -100%;
+
+      @media #{$info-tablet-2horizontal} {
+        left: -15%;
+      }
+
+      @media #{$info-tablet-horizontal} {
+        left: -6%;
+      }
+
+      @media #{$info-phone} {
+        left: -13%;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      height: 3px;
+      width: 8%;
+      background-color: #203864;
+      left: -8%;
+      top: 50%;
+
+      @media #{$info-tablet-2horizontal} {
+        width: 15%;
+        left: -15%;
+      }
+
+      @media #{$info-tablet-horizontal} {
+        width: 6%;
+        left: -6%;
+      }
+
+      @media #{$info-phone} {
+        width: 13%;
+        left: -13%;
+      }
+    }
+  }
+
+  .menu_bar_child_special {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      height: 500%;
+      width: 3px;
+      background-color: #203864;
+      left: -15%;
+      top: -450%;
+
+      @media #{$info-tablet-2horizontal} {
+        left: -25%;
+      }
+
+      @media #{$info-tablet-horizontal} {
+        left: -6%;
+      }
+
+      @media #{$info-phone} {
+        left: -13%;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      height: 3px;
+      width: 15%;
+      background-color: #203864;
+      left: -15%;
+      top: 50%;
+
+      @media #{$info-tablet-2horizontal} {
+        width: 25%;
+        left: -25%;
+      }
+
+      @media #{$info-tablet-horizontal} {
+        width: 6%;
+        left: -6%;
+      }
+
+      @media #{$info-phone} {
+        width: 13%;
+        left: -13%;
+      }
+    }
+  }
+}

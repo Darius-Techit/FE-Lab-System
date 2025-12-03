@@ -1,0 +1,24 @@
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input:read-only,
+textarea:read-only,
+select:disabled {
+  background-color: rgb(231, 231, 231);
+  border: 0;
+}
+
+.ant-rate .ant-rate-star-first,
+.ant-rate .ant-rate-star-second {
+  color: #8585857d;
+  user-select: none;
+}
